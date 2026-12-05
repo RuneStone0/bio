@@ -52,7 +52,7 @@ is hand-written too and a generator would be more machinery than the site.
 Cloudflare Pages, direct upload (no framework, no build):
 
 ```bash
-npx wrangler pages deploy public --project-name=rtk-cv --branch=main
+npx wrangler pages deploy public --project-name=bio --branch=main
 ```
 
 Requires `CLOUDFLARE_API_TOKEN` with **Cloudflare Pages: Edit** and **Zone: DNS: Edit** for `rtk-cv.dk`.
@@ -62,5 +62,5 @@ The token belongs in `/opt/data/private/cloudflare.env`, never in this repo.
 terminates TLS, so proxying again buys nothing and complicates the certificate.
 
 GitHub Pages also serves a preview from `main` via `.github/workflows/pages.yml`
-(`https://runestone0.github.io/rtk-cv/`). All asset paths are relative so the same files work at a domain
+(`https://runestone0.github.io/bio/`). All asset paths are relative so the same files work at a domain
 root and under a subpath. Canonical, Open Graph and sitemap URLs always point at `me.rtk-cv.dk`.
