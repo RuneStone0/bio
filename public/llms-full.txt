@@ -1,0 +1,59 @@
+# Rune Kristensen
+
+Security leader and builder. Director of Security Engineering at FloQast, based in Lehi, Utah.
+Twenty years in security: offensive consulting, security leadership, and side projects that ship.
+
+## Selected work
+
+### FloQast, Director of Security Engineering (2020 to now)
+
+Joined as an application security engineer when the company was 150 people. Built the security
+function from three people to a ten-person organisation across application security, DevSecOps,
+detection and response, and corporate security, through growth past 800 employees on the way to IPO.
+Led 35+ engineers across Security, DevOps and Platform during a leadership transition.
+
+- Six consecutive years of external assessments with every finding remediated or formally accepted as risk, and no material breach.
+- Launched the bug bounty programme: 250 reports resolved, USD 190K paid to 118 researchers.
+- Built an LLM triage tool that cut the untriaged backlog from 100+ reports to under 10.
+- Directed OWASP LLM Top 10 assessments for AI features on AWS Bedrock and TrueFoundry.
+- Compliance: SOC 2, ISO 27001, PCI DSS.
+
+### nSense, Senior Security Consultant and Partner (2009 to 2015)
+
+One of eleven owners as the Danish consultancy grew from 10 to 70 people. Delivered source-code and
+application security assessments for most Danish banks, insurers and pension companies, and pioneered
+OSINT tooling that became a revenue line. Acquired by F-Secure for EUR 18M in 2015.
+
+### F-Secure (2015 to 2020)
+
+Director of Radar Services, a ~15-person team of sales engineers and developers across Finland and
+Poland, relocating to Helsinki. Later Principal Security Consultant in Denmark, where he founded
+F-Secure's first internal security academy, and Senior Sales Engineer in California, contributing to
+the second-largest deal in company history.
+
+### Blockbasis, Co-founder and developer (2018 to 2020)
+
+Custodial digital-asset exchange on the BitShares blockchain: customer fiat custody, fiat-to-crypto
+conversion, and key management. Written by Rune as sole developer.
+
+## Projects
+
+- Founderkompas: bilingual (English/Danish) checklist and decision tree for launching a Danish startup. 18 controls, each with an evidence test. https://runestone0.github.io/founderkompas/
+- Listing Studio: a property listing format covering real monthly cost, measured drive times, and a house manual that stays with the home after closing. https://runestone0.github.io/listingstudio/
+- BrilliantR: AI and IT consulting for small businesses, fixed-price assessments and automation priced against the saving. https://brilliantr.com/
+- vdp-hunter: continuous discovery of vulnerability disclosure programmes from RFC 9116 security.txt, merged with HackerOne, Bugcrowd, Intigriti, YesWeHack and disclose.io. https://github.com/RuneStone0/vdp-hunter
+- http1.dev: web and CLI checker for HTTP/1.x, HTTP/2 and HTTP/3 support. https://github.com/RuneStone0/http1.dev
+- Scarce Internet: monthly tracker of whether paid machine access settles on Bitcoin (L402) or stablecoins (x402). https://github.com/RuneStone0/scarce-internet
+- PolitiUpdate: bot relaying Danish police announcements to X, retired in 2026.
+
+## About
+
+Danish, trained as a data technician in Copenhagen. Has lived in Denmark, Finland, California, Texas
+and now Utah. Married with two sons. Bitcoin maximalist, markets trader for over ten years, skier.
+
+## Contact
+
+- Email: rtk@rtk-cv.dk
+- LinkedIn: https://www.linkedin.com/in/runetk-dk/
+- GitHub: https://github.com/RuneStone0
+- X: https://x.com/88Kristensen

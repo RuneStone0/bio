@@ -1,0 +1,25 @@
+# Rune Kristensen
+
+> Security leader and builder. Director of Security Engineering at FloQast, based in Lehi, Utah.
+> Twenty years in security: offensive consulting, security leadership, and side projects that ship.
+
+## Key facts
+
+- Director of Security Engineering at FloQast (2024 to present); joined in 2020 as an application security engineer.
+- Built FloQast's security organisation from 3 to 10 people across application security, DevSecOps, detection and response, and corporate security, through growth from 150 to 800+ employees.
+- Co-owner and partner at nSense (2009 to 2015), acquired by F-Secure for EUR 18M; later Director of Radar Services at F-Secure.
+- Certifications: OSCP, OSWP, GWAPT, Certified PCI ASV Assessor, Google Cloud Associate Engineer.
+- Co-founded Blockbasis, a custodial digital-asset exchange on BitShares (2018 to 2020).
+- Technical advisor and investor at Liquido.vc, a Finnish venture builder.
+- Bitcoin maximalist; active markets trader for over ten years.
+
+## Pages
+
+- [Home](https://me.rtk-cv.dk/): work history, selected projects, about, contact.
+
+## Contact
+
+- Email: rtk@rtk-cv.dk
+- LinkedIn: https://www.linkedin.com/in/runetk-dk/
+- GitHub: https://github.com/RuneStone0
+- X: https://x.com/88Kristensen
