@@ -157,6 +157,33 @@
 
 .case-steps--why > li::before { content: "0" counter(step); }
 
+.case-close {
+  margin: clamp(48px, 7vw, 72px) 0 0;
+  padding: clamp(4px, 1vw, 8px) 0 clamp(4px, 1vw, 8px) clamp(20px, 3vw, 28px);
+  border-left: 2px solid var(--accent);
+}
+
+.case-close p {
+  font-family: var(--serif);
+  font-size: clamp(26px, 4.4vw, 40px);
+  line-height: 1.16;
+  letter-spacing: -0.015em;
+  color: var(--text);
+  margin: 0;
+  max-width: 30ch;
+}
+
+.case-close cite {
+  display: block;
+  margin-top: 14px;
+  font-family: var(--mono);
+  font-style: normal;
+  font-size: 11px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
 .case-foot {
   margin-top: clamp(48px, 7vw, 72px);
   padding-top: 20px;
