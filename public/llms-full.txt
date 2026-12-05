@@ -50,7 +50,7 @@ conversion, and key management. Written by Rune as sole developer.
 
 - python-bitshares: contributor to the Python library for the BitShares decentralized exchange. Five merged pull requests, including a fix for an endless loop when casting amounts. https://github.com/bitshares/python-bitshares/pull/279
 - verdaccio: the lightweight private npm registry. Merged fix returning 401 instead of 200 for invalid credentials on the user endpoint, with integration tests. https://github.com/verdaccio/verdaccio/pull/5844
-- betteroffice: native OOXML engines in Rust for DOCX, XLSX and PPTX, compiled to WASM for the browser. Own project, Apache-2.0. https://github.com/RuneStone0/betteroffice
+- betteroffice: native OOXML engines in Rust for DOCX, XLSX and PPTX, compiled to WASM. Contributing to the openooxml/betteroffice project; merged fix in the PPTX renderer so a font face carrying no bytes is refused by name rather than failing inside wasm-bindgen. https://github.com/openooxml/betteroffice/pull/3029
 - 21 Lessons (21 Lektioner): Gigi's bitcoin book, translated into Danish. The book is open source and the translation is public: https://github.com/Shop21DK/21-Lektioner . Printed edition: https://shop21.dk/21-lektioner/
 
 ## About

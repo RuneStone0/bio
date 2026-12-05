@@ -13,7 +13,7 @@ jobs:
   checks:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
 
       # The served files are committed artefacts. If a stamp is out of date the
       # repo is lying about what it deploys, so fail rather than fix silently.
