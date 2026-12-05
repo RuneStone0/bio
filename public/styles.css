@@ -535,6 +535,55 @@ h2 {
   .also { grid-template-columns: 1fr; gap: 16px; }
 }
 
+/* Open source */
+
+.oss {
+  border-top: 1px solid var(--line);
+}
+
+.oss-row {
+  display: grid;
+  grid-template-columns: minmax(150px, 200px) minmax(0, 1fr) auto;
+  gap: clamp(16px, 3vw, 40px);
+  align-items: baseline;
+  padding: clamp(18px, 2.6vw, 26px) 0;
+  border-bottom: 1px solid var(--line);
+}
+
+.oss-name {
+  font-family: var(--mono);
+  font-size: 15px;
+  letter-spacing: 0.02em;
+  color: var(--text);
+}
+
+.oss-desc {
+  margin: 0;
+  color: var(--text-dim);
+  font-size: 15.5px;
+  line-height: 1.6;
+  max-width: 64ch;
+}
+
+.oss-link {
+  font-family: var(--mono);
+  font-size: 11.5px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--muted);
+  text-decoration: none;
+  white-space: nowrap;
+  transition: color 160ms ease;
+}
+
+.oss-link .go { margin-left: 6px; }
+.oss-link:hover { color: var(--accent); }
+
+@media (max-width: 760px) {
+  .oss-row { grid-template-columns: 1fr; gap: 8px; }
+  .oss-link { justify-self: start; }
+}
+
 /* About */
 
 .about-grid {

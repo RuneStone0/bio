@@ -60,6 +60,7 @@
     <nav aria-label="Sections">
       <a href="#work">Work</a>
       <a href="#projects">Projects</a>
+      <a href="#oss">Open source</a>
       <a href="#about">About</a>
       <a href="#contact">Contact</a>
     </nav>
@@ -195,19 +196,41 @@
     <div class="also">
       <h3>Also</h3>
       <ul>
-        <li><strong>PolitiUpdate.</strong> A bot relaying Danish police announcements to X. Ran for two years and was closed in 2026.</li>
-        <li><strong>Verdaccio.</strong> Open pull request fixing an authentication defect that returned HTTP 200 instead of 401 on invalid credentials, with integration tests.</li>
-        <li><strong>python-bitshares.</strong> Contributor to the Python library for the BitShares blockchain.</li>
-        <li><strong>Open-source security tooling.</strong> A Slack organisation finder, an HTTP protocol support checker and a CVSS calculator, all public on GitHub.</li>
-        <li><strong>21 Lessons.</strong> Translated the book from English to Danish; sold through shop21.dk.</li>
+        <li><strong>PolitiUpdate.</strong> A bot relaying Danish police announcements to X, with a site that mirrored the official feed. Ran for two years and was closed in 2026; the site is still up at <a href="https://politiupdates.dk/">politiupdates.dk</a>.</li>
+        <li><strong>Open-source security tooling.</strong> A Slack organisation finder, an HTTP protocol support checker (a live project page is at <a href="https://runestone0.github.io/http1.dev/">runestone0.github.io/http1.dev</a>) and a CVSS calculator, all public on GitHub.</li>
+        <li><strong>21 Lessons.</strong> Gigi's bitcoin book, which I translated into Danish. It is an open-source book: the translation lives in the open at <a href="https://github.com/Shop21DK/21-Lektioner">github.com/Shop21DK/21-Lektioner</a>, and the printed edition sells through <a href="https://shop21.dk/21-lektioner/">shop21.dk</a>.</li>
         <li><strong>Liquido.vc.</strong> Tech advisor and investor at the Finnish venture builder.</li>
       </ul>
     </div>
   </section>
 
+  <section id="oss" class="section wrap" aria-labelledby="oss-title">
+    <div class="section-head">
+      <p class="label">03 · Open source</p>
+      <h2 id="oss-title">Open source software contributor</h2>
+    </div>
+    <div class="oss">
+      <article class="oss-row">
+        <h3 class="oss-name">python-bitshares</h3>
+        <p class="oss-desc">Contributor to the Python library for the BitShares decentralized exchange. Five merged pull requests, including a fix for an endless loop when casting amounts.</p>
+        <a class="oss-link" href="https://github.com/bitshares/python-bitshares/pull/279">Merged PR<svg class="go" width="11" height="11" viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path d="M2.5 9.5 9.5 2.5M4 2.5h5.5V8" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="square"/></svg></a>
+      </article>
+      <article class="oss-row">
+        <h3 class="oss-name">verdaccio</h3>
+        <p class="oss-desc">The lightweight private npm registry. A merged fix that returned 401 instead of 200 for invalid credentials on the user endpoint, with integration tests.</p>
+        <a class="oss-link" href="https://github.com/verdaccio/verdaccio/pull/5844">Merged PR<svg class="go" width="11" height="11" viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path d="M2.5 9.5 9.5 2.5M4 2.5h5.5V8" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="square"/></svg></a>
+      </article>
+      <article class="oss-row">
+        <h3 class="oss-name">betteroffice</h3>
+        <p class="oss-desc">Native OOXML engines in Rust for DOCX, XLSX and PPTX, compiled to WASM for the browser. My own project, Apache-2.0.</p>
+        <a class="oss-link" href="https://github.com/RuneStone0/betteroffice">Repository<svg class="go" width="11" height="11" viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path d="M2.5 9.5 9.5 2.5M4 2.5h5.5V8" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="square"/></svg></a>
+      </article>
+    </div>
+  </section>
+
   <section id="about" class="section wrap about" aria-labelledby="about-title">
     <div class="section-head">
-      <p class="label">03 · About</p>
+      <p class="label">04 · About</p>
       <h2 id="about-title">Danish by birth, American by visa paperwork</h2>
     </div>
     <div class="about-grid">
@@ -233,7 +256,7 @@
   </section>
 
   <section id="contact" class="section wrap contact" aria-labelledby="contact-title">
-    <p class="label">04 · Contact</p>
+    <p class="label">05 · Contact</p>
     <h2 id="contact-title">The fastest way to reach me is email.</h2>
     <p class="contact-lede">Security leadership, advisory work, a hard problem, or a project that needs a second opinion. I answer everything worth answering.</p>
     <div class="contact-links">

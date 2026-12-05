@@ -42,9 +42,16 @@ conversion, and key management. Written by Rune as sole developer.
 - Listing Studio: a property listing format covering real monthly cost, measured drive times, and a house manual that stays with the home after closing. https://runestone0.github.io/listingstudio/
 - BrilliantR: AI and IT consulting for small businesses, fixed-price assessments and automation priced against the saving. https://brilliantr.com/
 - vdp-hunter: continuous discovery of vulnerability disclosure programmes from RFC 9116 security.txt, merged with HackerOne, Bugcrowd, Intigriti, YesWeHack and disclose.io. https://github.com/RuneStone0/vdp-hunter
-- http1.dev: web and CLI checker for HTTP/1.x, HTTP/2 and HTTP/3 support. https://github.com/RuneStone0/http1.dev
+- http1.dev: web and CLI checker for HTTP/1.x, HTTP/2 and HTTP/3 support. Project page: https://runestone0.github.io/http1.dev/ Source: https://github.com/RuneStone0/http1.dev
 - Scarce Internet: monthly tracker of whether paid machine access settles on Bitcoin (L402) or stablecoins (x402). https://github.com/RuneStone0/scarce-internet
-- PolitiUpdate: bot relaying Danish police announcements to X, retired in 2026.
+- PolitiUpdate: bot relaying Danish police announcements to X, retired in 2026. The site it mirrored the feed into is still up: https://politiupdates.dk/
+
+## Open source
+
+- python-bitshares: contributor to the Python library for the BitShares decentralized exchange. Five merged pull requests, including a fix for an endless loop when casting amounts. https://github.com/bitshares/python-bitshares/pull/279
+- verdaccio: the lightweight private npm registry. Merged fix returning 401 instead of 200 for invalid credentials on the user endpoint, with integration tests. https://github.com/verdaccio/verdaccio/pull/5844
+- betteroffice: native OOXML engines in Rust for DOCX, XLSX and PPTX, compiled to WASM for the browser. Own project, Apache-2.0. https://github.com/RuneStone0/betteroffice
+- 21 Lessons (21 Lektioner): Gigi's bitcoin book, translated into Danish. The book is open source and the translation is public: https://github.com/Shop21DK/21-Lektioner . Printed edition: https://shop21.dk/21-lektioner/
 
 ## About
 
