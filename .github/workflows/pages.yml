@@ -33,7 +33,7 @@ jobs:
         run: python3 scripts/check_llms.py
       - name: Run the e2e baseline
         run: python3 scripts/e2e.py
-      - uses: actions/configure-pages@v5
+      - uses: actions/configure-pages@v6
       - uses: actions/upload-pages-artifact@v3
         with:
           path: public
