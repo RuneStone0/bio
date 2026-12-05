@@ -18,6 +18,7 @@ public/            everything that gets served
   app.js           footer year only
   fonts/           Instrument Serif, Inter, JetBrains Mono (latin subsets, self-hosted)
   og.png           1200x630 share card
+  img/             portrait in 480/960 webp, plus a jpg fallback
   _headers         Cloudflare Pages headers: CSP, HSTS, cache rules
   health           static JSON health file, served as application/json
   robots.txt, sitemap.xml, llms.txt, llms-full.txt

@@ -22,7 +22,10 @@
     { "id": "og-image", "path": "/og.png", "status": 200, "type": "image/png" },
     { "id": "icon-192", "path": "/icon-192.png", "status": 200, "type": "image/png" },
     { "id": "favicon", "path": "/favicon.svg", "status": 200, "type": "image/svg+xml" },
-    { "id": "font-serif", "path": "/fonts/instrument-serif-normal-400.woff2", "status": 200, "type": "font/woff2" }
+    { "id": "font-serif", "path": "/fonts/instrument-serif-normal-400.woff2", "status": 200, "type": "font/woff2" },
+    { "id": "portrait-480", "path": "/img/portrait-480.webp", "status": 200, "type": "image/webp" },
+    { "id": "portrait-960", "path": "/img/portrait-960.webp", "status": 200, "type": "image/webp" },
+    { "id": "portrait-fallback", "path": "/img/portrait-480.jpg", "status": 200, "type": "image/jpeg" }
   ],
   "headers": [
     { "path": "/", "header": "content-security-policy", "contains": "default-src 'self'" },
@@ -30,6 +33,7 @@
     { "path": "/", "header": "strict-transport-security", "contains": "max-age=31536000" },
     { "path": "/", "header": "x-content-type-options", "contains": "nosniff" },
     { "path": "/health", "header": "content-type", "contains": "application/json" },
-    { "path": "/fonts/instrument-serif-normal-400.woff2", "header": "cache-control", "contains": "immutable" }
+    { "path": "/fonts/instrument-serif-normal-400.woff2", "header": "cache-control", "contains": "immutable" },
+    { "path": "/img/portrait-480.webp", "header": "cache-control", "contains": "max-age=604800" }
   ]
 }
