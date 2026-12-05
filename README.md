@@ -75,9 +75,11 @@ npx wrangler pages deploy public --project-name=bio --branch=main
 That path needs a `CLOUDFLARE_API_TOKEN` with **Cloudflare Pages: Edit**; the normal path needs no token.
 The 1Password item on `paper` (`dash.cloudflare.com API Token`) is DNS-scoped only and cannot deploy.
 
-GitHub Pages also serves a preview from `main` via `.github/workflows/pages.yml`
-(`https://runestone0.github.io/bio/`). All asset paths are relative so the same files work at a domain
-root and under a subpath. Canonical, Open Graph and sitemap URLs always point at `me.rtk-cv.dk`.
+Every push runs `.github/workflows/ci.yml`: the build stamps must match the committed files, `llms.txt`
+must still match the page, and the e2e baseline must pass. Deployment itself is Cloudflare's job.
+
+All asset paths are relative, so the same files would also work under a subpath; canonical, Open Graph
+and sitemap URLs always point at `me.rtk-cv.dk`.
 
 ## Standards (`web-app-standard`)
 

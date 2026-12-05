@@ -1,0 +1,32 @@
+name: Checks
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  checks:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      # The served files are committed artefacts. If a stamp is out of date the
+      # repo is lying about what it deploys, so fail rather than fix silently.
+      - name: Build stamps match the committed files
+        run: |
+          python3 scripts/build.py
+          if ! git diff --exit-code -- public/_headers public/sitemap.xml; then
+            echo "::error::Run python3 scripts/build.py and commit the stamped files."
+            exit 1
+          fi
+
+      - name: llms.txt has not drifted from the page
+        run: python3 scripts/check_llms.py
+
+      - name: e2e baseline
+        run: python3 scripts/e2e.py
