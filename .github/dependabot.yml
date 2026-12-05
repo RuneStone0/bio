@@ -8,3 +8,13 @@ updates:
     open-pull-requests-limit: 3
     commit-message:
       prefix: "actions"
+    # Major Action bumps change the Node runtime the runner executes. They get
+    # applied deliberately when a workflow changes, not as a batch on a repo
+    # whose only runtime code is 40 lines of vanilla JS.
+    ignore:
+      - dependency-name: "*"
+        update-types: ["version-update:semver-major"]
+    groups:
+      actions:
+        patterns: ["*"]
+        update-types: ["minor", "patch"]
