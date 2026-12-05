@@ -1,0 +1,35 @@
+{
+  "pages": [
+    { "id": "home", "path": "/", "status": 200, "type": "text/html",
+      "must_contain": ["<title>Rune Kristensen", "id=\"projects\"", "id=\"work\"", "id=\"about\"", "id=\"contact\"", "Founderkompas", "rel=\"canonical\"", "application/ld+json"] },
+    { "id": "not-found", "path": "/404.html", "status": 200, "type": "text/html",
+      "must_contain": ["404"] },
+    { "id": "health", "path": "/health", "status": 200, "type": "application/json",
+      "json_keys": ["status", "commit", "built_at", "site"] },
+    { "id": "sitemap", "path": "/sitemap.xml", "status": 200,
+      "must_contain": ["<loc>https://me.rtk-cv.dk/</loc>", "<lastmod>"] },
+    { "id": "robots", "path": "/robots.txt", "status": 200, "type": "text/plain",
+      "must_contain": ["Sitemap: https://me.rtk-cv.dk/sitemap.xml"] },
+    { "id": "llms", "path": "/llms.txt", "status": 200,
+      "must_contain": ["# Rune Kristensen", "## Key facts"] },
+    { "id": "llms-full", "path": "/llms-full.txt", "status": 200,
+      "must_contain": ["## Projects", "## Selected work"] },
+    { "id": "manifest", "path": "/site.webmanifest", "status": 200,
+      "json_keys": ["name", "icons", "start_url"] },
+    { "id": "css", "path": "/styles.css", "status": 200, "type": "text/css",
+      "must_contain": ["--accent", "prefers-color-scheme"] },
+    { "id": "js", "path": "/app.js", "status": 200, "must_contain": ["year"] },
+    { "id": "og-image", "path": "/og.png", "status": 200, "type": "image/png" },
+    { "id": "icon-192", "path": "/icon-192.png", "status": 200, "type": "image/png" },
+    { "id": "favicon", "path": "/favicon.svg", "status": 200, "type": "image/svg+xml" },
+    { "id": "font-serif", "path": "/fonts/instrument-serif-normal-400.woff2", "status": 200, "type": "font/woff2" }
+  ],
+  "headers": [
+    { "path": "/", "header": "content-security-policy", "contains": "default-src 'self'" },
+    { "path": "/", "header": "content-security-policy", "contains": "frame-ancestors 'none'" },
+    { "path": "/", "header": "strict-transport-security", "contains": "max-age=31536000" },
+    { "path": "/", "header": "x-content-type-options", "contains": "nosniff" },
+    { "path": "/health", "header": "content-type", "contains": "application/json" },
+    { "path": "/fonts/instrument-serif-normal-400.woff2", "header": "cache-control", "contains": "immutable" }
+  ]
+}

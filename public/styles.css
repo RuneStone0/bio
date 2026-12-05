@@ -67,7 +67,7 @@
     --muted: #666a72;
     --line: rgba(23, 25, 28, 0.14);
     --line-strong: rgba(23, 25, 28, 0.28);
-    --accent: #b45309;
+    --accent: #9a4108;
     --accent-ink: #fffaf2;
   }
 }
@@ -329,6 +329,7 @@ h1 {
 .section {
   padding-block: var(--step);
   border-top: 1px solid var(--line);
+  scroll-margin-top: 96px;
 }
 
 .section-head { margin-bottom: clamp(36px, 5vw, 56px); }

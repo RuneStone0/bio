@@ -25,10 +25,14 @@ jobs:
       - name: Check the CSP hash matches the JSON-LD
         run: |
           python3 scripts/build.py
-          if ! git diff --exit-code -- public/_headers; then
-            echo "::error::Run python3 scripts/build.py and commit public/_headers."
+          if ! git diff --exit-code -- public/_headers public/sitemap.xml; then
+            echo "::error::Run python3 scripts/build.py and commit the stamped files."
             exit 1
           fi
+      - name: Check llms.txt has not drifted from the page
+        run: python3 scripts/check_llms.py
+      - name: Run the e2e baseline
+        run: python3 scripts/e2e.py
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:

@@ -7,6 +7,7 @@ import base64
 import datetime as dt
 import hashlib
 import json
+import os
 import re
 import subprocess
 from pathlib import Path
@@ -32,6 +33,12 @@ def jsonld_hash(html: str) -> str:
 
 
 def commit() -> str:
+    # Cloudflare Pages and GitHub Actions both export the exact commit being
+    # built. Prefer that: git rev-parse in a fresh checkout can lag the push.
+    for key in ("CF_PAGES_COMMIT_SHA", "GITHUB_SHA"):
+        sha = os.environ.get(key, "").strip()
+        if sha:
+            return sha[:7]
     try:
         return subprocess.check_output(
             ["git", "-C", str(ROOT), "rev-parse", "--short", "HEAD"],
@@ -42,6 +49,17 @@ def commit() -> str:
         return "dev"
 
 
+def commit_date() -> str:
+    try:
+        return subprocess.check_output(
+            ["git", "-C", str(ROOT), "log", "-1", "--format=%cs"],
+            text=True,
+            stderr=subprocess.DEVNULL,
+        ).strip()
+    except Exception:
+        return dt.date.today().isoformat()
+
+
 hash_value = jsonld_hash(HTML)
 headers = HEADERS.read_text()
 headers = re.sub(
@@ -50,6 +68,12 @@ headers = re.sub(
     headers,
 )
 HEADERS.write_text(headers)
+
+SITEMAP = PUBLIC / "sitemap.xml"
+sitemap = SITEMAP.read_text()
+SITEMAP.write_text(
+    re.sub(r"<lastmod>[^<]*</lastmod>", f"<lastmod>{commit_date()}</lastmod>", sitemap)
+)
 
 HEALTH.write_text(
     json.dumps(
