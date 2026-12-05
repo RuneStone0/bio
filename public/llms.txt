@@ -1,7 +1,7 @@
 # Rune Kristensen
 
 > Security leader and builder. Director of Security Engineering at FloQast, based in Lehi, Utah.
-> Twenty years in security: offensive consulting, security leadership, and side projects that ship.
+> Twenty years in cyber security: offensive consulting, security leadership, and side projects that ship.
 
 ## Key facts
 

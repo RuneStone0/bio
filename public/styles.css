@@ -50,7 +50,7 @@
   --mono: "JetBrains Mono", ui-monospace, "SF Mono", Menlo, Consolas, "Liberation Mono", monospace;
 
   --wrap: 1080px;
-  --pad: clamp(20px, 5vw, 40px);
+  --pad: clamp(24px, 5vw, 48px);
   --radius: 2px;
 
   --step: clamp(56px, 8vw, 96px);
@@ -283,9 +283,10 @@ h1 {
 .stats div {
   display: flex;
   flex-direction: column;
-  padding: 22px 18px 0 0;
+  padding: 24px 28px 0;
   border-right: 1px solid var(--line);
 }
+.stats div:first-child { padding-left: 0; }
 .stats div:last-child { border-right: 0; }
 
 .stats dt {
@@ -294,34 +295,35 @@ h1 {
   letter-spacing: 0.1em;
   text-transform: uppercase;
   color: var(--muted);
-  margin-bottom: 10px;
+  margin-bottom: 12px;
   min-height: 2.4em;
 }
-
 .stats dd {
-  margin: auto 0 0;
+  margin: 0;
   font-family: var(--serif);
   font-size: clamp(30px, 4vw, 42px);
   line-height: 1;
   letter-spacing: -0.02em;
 }
 
-.stats .arrow {
-  color: var(--accent);
-  font-size: 0.7em;
-  vertical-align: 0.1em;
-  padding: 0 0.08em;
+.stats .stat-note {
+  display: block;
+  margin-top: 10px;
+  font-family: var(--mono);
+  font-size: 11px;
+  line-height: 1.4;
+  letter-spacing: 0.02em;
+  color: var(--muted);
 }
 
 @media (max-width: 760px) {
-  .stats { grid-template-columns: 1fr 1fr; }
+  .stats { grid-template-columns: 1fr 1fr; column-gap: clamp(20px, 6vw, 32px); }
   .stats div {
     border-right: 0;
     border-top: 1px solid var(--line);
-    padding: 16px 16px 16px 0;
+    padding: 18px 0;
     margin-bottom: 0;
   }
-  .stats div:nth-child(odd) { border-right: 0; padding-right: 16px; }
 }
 
 /* Sections */
