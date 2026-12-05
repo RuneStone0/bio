@@ -50,6 +50,8 @@ conversion, and key management. Written by Rune as sole developer.
 
 Danish, trained as a data technician in Copenhagen. Has lived in Denmark, Finland, California, Texas
 and now Utah. Married with two sons. Bitcoin maximalist, markets trader for over ten years, skier.
+Prints on a Bambu X1 Carbon and models his own parts, published at
+https://makerworld.com/en/@runestone/upload.
 
 ## Contact
 
@@ -57,3 +59,4 @@ and now Utah. Married with two sons. Bitcoin maximalist, markets trader for over
 - LinkedIn: https://www.linkedin.com/in/runetk-dk/
 - GitHub: https://github.com/RuneStone0
 - X: https://x.com/88Kristensen
+- MakerWorld: https://makerworld.com/en/@runestone/upload
