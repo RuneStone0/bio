@@ -59,6 +59,7 @@ Danish, trained as a data technician in Copenhagen. Has lived in Denmark, Finlan
 and now Utah. Married with two sons. Bitcoin maximalist, markets trader for over ten years, skier.
 Prints on a Bambu X1 Carbon and models his own parts, published at
 https://makerworld.com/en/@runestone/upload.
+Works in Python, Go, Rust, TypeScript, JavaScript/Node, C#, SQL and NoSQL.
 
 ## Contact
 

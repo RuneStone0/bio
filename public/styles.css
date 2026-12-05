@@ -621,6 +621,46 @@ h2 {
   .oss-link { justify-self: start; }
 }
 
+/* Languages band */
+
+.langs {
+  margin-top: clamp(36px, 5vw, 56px);
+  padding-top: clamp(20px, 3vw, 28px);
+  border-top: 1px solid var(--line);
+}
+
+.langs-label {
+  font-family: var(--mono);
+  font-size: 11px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin-bottom: 14px;
+}
+
+.lang-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.lang-list li {
+  font-family: var(--mono);
+  font-size: 12px;
+  letter-spacing: 0.02em;
+  color: var(--text-dim);
+  padding: 6px 11px;
+  border: 1px solid var(--line);
+  border-radius: 2px;
+}
+
+@media (max-width: 760px) {
+  .langs { margin-top: 32px; }
+}
+
 /* About */
 
 .about-grid {
