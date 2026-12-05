@@ -44,7 +44,10 @@ conversion, and key management. Written by Rune as sole developer.
 - vdp-hunter: continuous discovery of vulnerability disclosure programmes from RFC 9116 security.txt, merged with HackerOne, Bugcrowd, Intigriti, YesWeHack and disclose.io. https://github.com/RuneStone0/vdp-hunter
 - http1.dev: web and CLI checker for HTTP/1.x, HTTP/2 and HTTP/3 support. Project page: https://runestone0.github.io/http1.dev/ Source: https://github.com/RuneStone0/http1.dev
 - Scarce Internet: monthly tracker of whether paid machine access settles on Bitcoin (L402) or stablecoins (x402). https://github.com/RuneStone0/scarce-internet
-- PolitiUpdate: bot relaying Danish police announcements to X, retired in 2026. The site it mirrored the feed into is still up: https://politiupdates.dk/
+- PolitiUpdate: unofficial mirror of the Danish police press feed to X, plus a weekly written
+  briefing. Ran August to November 2026, 2,017 posts, 50 followers, no revenue. Case study with the
+  numbers and an honest account of why it did not work: https://me.rtk-cv.dk/politiupdate/
+  (archive: https://politiupdates.dk/)
 
 ## Open source
 

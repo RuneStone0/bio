@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PolitiUpdate, a mirror 50 people followed · Rune Kristensen</title>
+<meta name="description" content="A bot that mirrored Danish police press releases to X for three months. 2,017 posts, 50 followers, and an honest account of why it never became anything more.">
+<link rel="canonical" href="https://me.rtk-cv.dk/politiupdate/">
+<meta property="og:type" content="article">
+<meta property="og:title" content="PolitiUpdate, a mirror 50 people followed">
+<meta property="og:description" content="2,017 posts, 50 followers, 12 weekly briefings, no revenue. How it worked and why it did not become anything.">
+<meta property="og:url" content="https://me.rtk-cv.dk/politiupdate/">
+<meta property="og:image" content="https://me.rtk-cv.dk/img/politiupdate.webp">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/styles.css">
+<link rel="stylesheet" href="/politiupdate/case.css">
+</head>
+<body class="case-page">
+<main class="wrap case">
+
+  <nav class="case-top">
+    <a href="/">Rune Kristensen</a>
+    <span>Case study · 2026</span>
+  </nav>
+
+  <header class="case-head">
+    <p class="label">Case study · A bet that did not pay off</p>
+    <h1>PolitiUpdate</h1>
+    <p class="case-lede">A bot that mirrored the Danish police's press releases to X, faster than anyone else. It worked exactly as designed. It never found an audience.</p>
+  </header>
+
+  <dl class="case-stats">
+    <div><dt>Posts published</dt><dd>2,017</dd></div>
+    <div><dt>Followers at shutdown</dt><dd>50</dd></div>
+    <div><dt>Weekly briefings</dt><dd>12</dd></div>
+    <div><dt>Revenue</dt><dd>0 kr.</dd></div>
+  </dl>
+
+  <figure class="case-figure">
+    <img src="/img/politiupdate.webp" alt="The PolitiUpdate front page in Danish, with the weekly summary and newsletter form" width="1200" height="750">
+    <figcaption>The front page, still up as an archive. It reads as a live service because it was one.</figcaption>
+  </figure>
+
+  <section>
+    <h2>What it was</h2>
+    <p>In 2026 the Danish police stopped posting case updates to X. The updates did not go away. They still arrived as an official RSS feed of short press releases from all 14 police districts, the same feed that backs politi.dk.</p>
+    <p>PolitiUpdate read that feed and posted every release to <a href="https://x.com/PolitiUpdate">@PolitiUpdate</a> within about 30 seconds, with the full text rather than a truncated snippet, and a district tag so people could follow their own region. On Sundays it published a written overview of the week: one page per week on the site, and an email to anyone who signed up.</p>
+    <p>It was unofficial, citizen run, and it said so in the bio and on every page.</p>
+  </section>
+
+  <section>
+    <h2>How it worked</h2>
+    <ol class="case-steps">
+      <li><strong>Poll and parse.</strong> Every 30 seconds the bot fetched the Ritzau-hosted RSS feed, normalised each item, and used the release GUID as the identity key, so a restart could not double post.</li>
+      <li><strong>Dedupe twice.</strong> A GUID match skipped releases already posted, and a body-similarity pass caught the police re-publishing the same release under a new id.</li>
+      <li><strong>Post to X.</strong> Releases went out through the X API, first OAuth 1.0a and later OAuth 2.0 with PKCE. Multi-entry releases became threads. Posts carried no URL, because X charges $0.20 per post with a link against $0.015 without, so the link lived in the bio and the pinned post instead.</li>
+      <li><strong>Condense long text.</strong> Police releases regularly run past 280 characters. With X Premium the full text went out as a long post; without it, an LLM shortened the release while keeping the facts. That path was a fallback, not the design.</li>
+      <li><strong>Run, watch, retry.</strong> Python in a Docker container on a home server, image built in CI, a health endpoint, and an hourly sweep that retried anything the API had refused.</li>
+      <li><strong>Write the week.</strong> A Sunday job grouped the week's releases into cases, ranked them by public view count, published the briefing to <code>/uge/YYYY/WW/</code> and sent it through Brevo to the mailing list.</li>
+    </ol>
+    <p>The repository carried 486 tests and a coverage gate, because a bot that posts to a public account has no undo. Seven small apps shared one database: the bot itself, the health watcher, the weekly digest, the newsletter, distribution drafts, a feedback poster and the follower stats job.</p>
+  </section>
+
+  <figure class="case-figure">
+    <img src="/img/politiupdate-week.webp" alt="The week 44 briefing page, in Danish, listing the week's most read cases" width="1200" height="844" loading="lazy">
+    <figcaption>Week 44, the last briefing: 118 updates across 79 cases, led by the five most read stories of the week.</figcaption>
+  </figure>
+
+  <section>
+    <h2>What it cost</h2>
+    <p>About $100 a year, almost all of it the X Premium subscription needed for long posts. API usage was cents per post, the language model pennies, hosting happened on a server I already run, and the site was free on GitHub Pages with a $7 domain. Money was never the constraint. Time was.</p>
+  </section>
+
+  <section>
+    <h2>What happened</h2>
+    <p>It ran from the start of August to 1 November 2026: 2,017 posts, about 22 a day, twelve weekly briefings, and 50 followers. The email list never got past one subscriber. Nobody paid for anything, because nothing was ever for sale and the account never came close to the threshold where X pays creators.</p>
+    <p>The site is still up, unedited, as the archive. The bot is switched off.</p>
+  </section>
+
+  <section>
+    <h2>Why it did not work</h2>
+    <p>These are the reasons, in the order they actually hurt.</p>
+    <ol class="case-steps case-steps--why">
+      <li><strong>The audience maths was negative before I wrote a line of code.</strong> X pays creators only with 500 verified followers and 5 million impressions per 90 days. In Denmark that means somewhere between 17,000 and 50,000 followers, in a country with perhaps 6,000 to 20,000 X Premium users in total. My own note at kickoff put the odds of ever being net positive at 5 to 15%, or 15 to 30% with every extra I could add. I built it anyway, as a public service with optional upside. It stayed a public service with no upside.</li>
+      <li><strong>Someone was already there.</strong> A competing account started in January 2026 and had roughly 1,950 followers and 3,000 posts by August. I was 30 seconds faster than it. Speed is only a feature to someone who is already watching, and nobody was watching yet. I optimised the one variable that my audience could not perceive.</li>
+      <li><strong>I won the engineering and lost the distribution.</strong> Reddit posts, Facebook drafts and a journalist press kit were all built, and none of them ran at volume. The newsletter pipeline was rehearsed end to end and reached one person. Almost every hour went into the machine and almost none into finding readers. A public service with 50 readers is a hobby with extra steps.</li>
+      <li><strong>The source fought the format.</strong> The police re-announce the same press release every time they update it, so 31% of what went out repeated a headline already posted. To a reader that is noise, and to X's revenue programme it is the repetitive-content pattern they cut. I fixed it in the weekly listing and deliberately left the timeline alone, which was the right call for readers and the wrong one for engagement.</li>
+      <li><strong>The product was already free, twice.</strong> The police published the feed, and in September 2026 they released their own app with district filtering. I was mirroring a public source into a place that did not need a mirror. "Better formatted than the original" is a thin reason to follow an account.</li>
+    </ol>
+  </section>
+
+  <section>
+    <h2>What I would keep</h2>
+    <p>The pipeline was good and it is the part that transfers: a feed parser with two dedupe rules, an API client that survives token rotation, a retry sweep, a digest generated from the same database the bot writes to, and tests that let a public posting service be changed without fear.</p>
+    <p>The lesson is about ordering. I built the machine first and went looking for readers afterwards, and the machine was the easy half. Next time the order is inverted: find fifty people who want the thing, by hand, before writing the second app. If I cannot find fifty, the idea has told me what it is.</p>
+  </section>
+
+  <footer class="case-foot">
+    <p><a href="https://politiupdates.dk/">The archive, still live</a> · <a href="https://github.com/RuneStone0/PolitiUpdate">Source on GitHub</a></p>
+    <p>Numbers are from the bot's own statistics feed (1 November 2026), the published weekly briefings, and the project's internal notes.</p>
+  </footer>
+
+</main>
+</body>
+</html>

@@ -144,6 +144,24 @@
       "type": "image/webp"
     },
     {
+      "id": "politiupdate-week-shot",
+      "path": "/img/politiupdate-week.webp",
+      "status": 200,
+      "type": "image/webp"
+    },
+    {
+      "id": "politiupdate-case",
+      "path": "/politiupdate/",
+      "status": 200,
+      "type": "text/html"
+    },
+    {
+      "id": "politiupdate-case-css",
+      "path": "/politiupdate/case.css",
+      "status": 200,
+      "type": "text/css"
+    },
+    {
       "id": "portrait-fallback",
       "path": "/img/portrait-480.jpg",
       "status": 200,

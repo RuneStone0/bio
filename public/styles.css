@@ -446,14 +446,12 @@ h2 {
 .card:hover { background: var(--surface-raised); }
 .card:hover .card-link { color: var(--accent); }
 
-.card--shot { padding-top: clamp(16px, 2vw, 20px); }
-
-/* A wide card spans both columns: screenshot on the left, text on the right. */
+/* A wide card spans both columns: label and title left, description and link right. */
 .card--wide {
   grid-column: span 2;
   display: grid;
-  grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
-  gap: clamp(20px, 3vw, 36px);
+  grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.05fr);
+  gap: clamp(20px, 3vw, 40px);
   align-items: start;
 }
 
@@ -470,18 +468,10 @@ h2 {
   .card--wide {
     grid-column: auto;
     grid-template-columns: 1fr;
+    gap: 12px;
   }
 }
 
-.card-shot {
-  display: block;
-  width: 100%;
-  height: auto;
-  aspect-ratio: 16 / 10;
-  object-fit: cover;
-  border: 1px solid var(--line);
-  border-radius: 2px;
-}
 .card:hover h3 { text-decoration: underline; text-decoration-color: var(--accent); text-decoration-thickness: 1px; text-underline-offset: 5px; }
 
 .card-tag {
