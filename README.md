@@ -49,17 +49,21 @@ is hand-written too and a generator would be more machinery than the site.
 
 ## Deploy
 
-Cloudflare Pages, direct upload (no framework, no build):
+Cloudflare Pages project `bio`, connected to this GitHub repo. Production branch `main`, build command
+`exit 0` (there is nothing to build), output directory `public`. Every push to `main` builds and deploys
+automatically; PRs get preview deployments.
+
+The custom domain `me.rtk-cv.dk` is a proxied CNAME to `bio-eh2.pages.dev`, so the zone's WAF, cache and
+TLS sit in front of the Pages deployment.
+
+Manual fallback, direct upload from this machine:
 
 ```bash
 npx wrangler pages deploy public --project-name=bio --branch=main
 ```
 
-Requires `CLOUDFLARE_API_TOKEN` with **Cloudflare Pages: Edit** and **Zone: DNS: Edit** for `rtk-cv.dk`.
-The token belongs in `/opt/data/private/cloudflare.env`, never in this repo.
-
-`me.rtk-cv.dk` is a CNAME to the Pages project hostname, DNS-only (grey cloud): the Pages project already
-terminates TLS, so proxying again buys nothing and complicates the certificate.
+That path needs a `CLOUDFLARE_API_TOKEN` with **Cloudflare Pages: Edit**; the normal path needs no token.
+The 1Password item on `paper` (`dash.cloudflare.com API Token`) is DNS-scoped only and cannot deploy.
 
 GitHub Pages also serves a preview from `main` via `.github/workflows/pages.yml`
 (`https://runestone0.github.io/bio/`). All asset paths are relative so the same files work at a domain
