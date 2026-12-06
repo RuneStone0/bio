@@ -675,6 +675,24 @@ h2 {
   border-radius: 2px;
 }
 
+.lang-list li.is-pick {
+  color: var(--text);
+  border-color: var(--accent);
+}
+
+.langs-group { margin-top: 22px; }
+
+.langs-group .langs-label { margin-bottom: 12px; }
+
+.langs-note {
+  margin: 20px 0 0;
+  max-width: 56ch;
+  font-family: var(--serif);
+  font-size: 16px;
+  line-height: 1.55;
+  color: var(--muted);
+}
+
 @media (max-width: 760px) {
   .langs { margin-top: 32px; }
 }

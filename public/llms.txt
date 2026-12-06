@@ -12,7 +12,7 @@
 - Co-founded Blockbasis, a custodial digital-asset exchange on BitShares (2018 to 2020).
 - Technical advisor and investor at Liquido.vc, a Finnish venture builder.
 - Bitcoin maximalist; active markets trader for over ten years.
-- Writes Python, Go, Rust, TypeScript, JavaScript/Node, C#, SQL and NoSQL.
+- Writes Python, Go, TypeScript, JavaScript/Node, C#, SQL and NoSQL. Works across Windows, macOS and Linux; his own desktop runs Omarchy (Arch with Hyprland).
 - Prints on a Bambu X1 Carbon and models his own parts; MakerWorld profile at https://makerworld.com/en/@runestone/upload.
 
 ## Pages
