@@ -50,14 +50,20 @@ def commit() -> str:
 
 
 def commit_date() -> str:
+    """Date of the last commit, in UTC.
+
+    Reading the epoch timestamp and converting it here keeps the stamped
+    sitemap identical on a machine in Mountain time and on a CI runner in UTC.
+    """
     try:
-        return subprocess.check_output(
-            ["git", "-C", str(ROOT), "log", "-1", "--format=%cs"],
+        ts = subprocess.check_output(
+            ["git", "-C", str(ROOT), "log", "-1", "--format=%ct"],
             text=True,
             stderr=subprocess.DEVNULL,
         ).strip()
+        return dt.datetime.fromtimestamp(int(ts), dt.timezone.utc).date().isoformat()
     except Exception:
-        return dt.date.today().isoformat()
+        return dt.datetime.now(dt.timezone.utc).date().isoformat()
 
 
 hash_value = jsonld_hash(HTML)
