@@ -94,14 +94,6 @@
       ]
     },
     {
-      "id": "js",
-      "path": "/app.js",
-      "status": 200,
-      "must_contain": [
-        "year"
-      ]
-    },
-    {
       "id": "og-image",
       "path": "/og.png",
       "status": 200,

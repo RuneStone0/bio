@@ -63,7 +63,7 @@ const zoom = await zoomPage.evaluate(() => ({
 }));
 
 const cache = await page.evaluate(async () => {
-  const urls = ['/styles.css', '/app.js', '/site.webmanifest', '/og.png', '/llms.txt', '/health'];
+  const urls = ['/styles.css', '/site.webmanifest', '/og.png', '/llms.txt', '/health'];
   const out = {};
   for (const u of urls) {
     try {

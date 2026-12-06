@@ -181,8 +181,7 @@ ul { margin: 0; padding: 0; list-style: none; }
   gap: 26px;
 }
 
-.site-head nav a,
-.head-mail {
+.site-head nav a {
   font-family: var(--mono);
   font-size: 12px;
   letter-spacing: 0.08em;
@@ -193,15 +192,11 @@ ul { margin: 0; padding: 0; list-style: none; }
   transition: color 160ms ease;
 }
 
-.site-head nav a:hover,
-.head-mail:hover { color: var(--text); }
-
-.head-mail { color: var(--text-dim); text-transform: none; letter-spacing: 0.04em; font-size: 12px; }
+.site-head nav a:hover { color: var(--text); }
 
 @media (max-width: 720px) {
   .site-head nav { display: flex; gap: 14px; }
   .site-head nav a { font-size: 10px; letter-spacing: 0.06em; padding-block: 20px; }
-  .head-mail { display: none; }
 }
 
 /* Hero */

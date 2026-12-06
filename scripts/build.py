@@ -96,8 +96,9 @@ for page in (PUBLIC / "index.html", PUBLIC / "politiupdate" / "index.html"):
 
 headers = HEADERS.read_text()
 headers = re.sub(
-    r"script-src 'self' 'sha256-[^']*'",
-    f"script-src 'self' '{hash_value}'",
+    r"script-src [^;]*'sha256-[^']*'",
+    "script-src 'self' https://static.cloudflareinsights.com "
+    f"'{hash_value}'",
     headers,
 )
 HEADERS.write_text(headers)
