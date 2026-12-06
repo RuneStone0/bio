@@ -94,10 +94,9 @@ for page in (PUBLIC / "index.html", PUBLIC / "politiupdate" / "index.html"):
     if source != page.read_text():
         page.write_text(source)
 
-# Extra script hosts allowed in the CSP. Empty until Cloudflare Web Analytics
-# is actually serving a beacon for this zone; the host is whitelisted only
-# when there is something to load from it.
-SCRIPT_SRC_HOSTS = ""
+# Extra script hosts allowed in the CSP, while Cloudflare Web Analytics
+# injects its beacon into HTML at the edge (automatic setup on rtk-cv.dk).
+SCRIPT_SRC_HOSTS = " https://static.cloudflareinsights.com"
 
 headers = HEADERS.read_text()
 headers = re.sub(
