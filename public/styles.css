@@ -572,7 +572,7 @@ h2 {
 
 .oss-row {
   display: grid;
-  grid-template-columns: 44px minmax(140px, 190px) minmax(0, 1fr) auto;
+  grid-template-columns: 44px max-content minmax(0, 1fr) auto;
   gap: clamp(14px, 2.6vw, 32px);
   align-items: baseline;
   padding: clamp(18px, 2.6vw, 26px) 0;
@@ -606,6 +606,7 @@ h2 {
   font-size: 15px;
   letter-spacing: 0.02em;
   color: var(--text);
+  white-space: nowrap;
 }
 
 .oss-desc {

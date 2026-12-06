@@ -67,6 +67,33 @@ def commit_date() -> str:
 
 
 hash_value = jsonld_hash(HTML)
+
+# Cache-bust the stylesheets. Cloudflare serves them with max-age=14400, so a
+# browser that has the old file keeps the old layout for four hours while it
+# picks up the new HTML. A content hash in the query string makes the pair
+# move together.
+CSS_FILES = {
+    "styles.css": PUBLIC / "styles.css",
+    "case.css": PUBLIC / "politiupdate" / "case.css",
+}
+versions = {
+    name: hashlib.sha256(path.read_bytes()).hexdigest()[:8]
+    for name, path in CSS_FILES.items()
+    if path.exists()
+}
+for page in (PUBLIC / "index.html", PUBLIC / "politiupdate" / "index.html"):
+    if not page.exists():
+        continue
+    source = page.read_text()
+    for name, v in versions.items():
+        source = re.sub(
+            rf'(href="[^"]*{re.escape(name)})(\?v=[0-9a-f]+)?"',
+            rf'\1?v={v}"',
+            source,
+        )
+    if source != page.read_text():
+        page.write_text(source)
+
 headers = HEADERS.read_text()
 headers = re.sub(
     r"script-src 'self' 'sha256-[^']*'",
