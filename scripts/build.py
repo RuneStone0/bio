@@ -94,11 +94,15 @@ for page in (PUBLIC / "index.html", PUBLIC / "politiupdate" / "index.html"):
     if source != page.read_text():
         page.write_text(source)
 
+# Extra script hosts allowed in the CSP. Empty until Cloudflare Web Analytics
+# is actually serving a beacon for this zone; the host is whitelisted only
+# when there is something to load from it.
+SCRIPT_SRC_HOSTS = ""
+
 headers = HEADERS.read_text()
 headers = re.sub(
     r"script-src [^;]*'sha256-[^']*'",
-    "script-src 'self' https://static.cloudflareinsights.com "
-    f"'{hash_value}'",
+    f"script-src 'self'{SCRIPT_SRC_HOSTS} '{hash_value}'",
     headers,
 )
 HEADERS.write_text(headers)
