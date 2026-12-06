@@ -166,6 +166,30 @@
       "path": "/img/portrait-480.jpg",
       "status": 200,
       "type": "image/jpeg"
+    },
+    {
+      "id": "oss-python-bitshares",
+      "path": "/img/oss/python-bitshares.svg",
+      "status": 200,
+      "type": "image/svg+xml"
+    },
+    {
+      "id": "oss-verdaccio",
+      "path": "/img/oss/verdaccio.svg",
+      "status": 200,
+      "type": "image/svg+xml"
+    },
+    {
+      "id": "oss-betteroffice-dark",
+      "path": "/img/oss/betteroffice-dark.svg",
+      "status": 200,
+      "type": "image/svg+xml"
+    },
+    {
+      "id": "oss-betteroffice-light",
+      "path": "/img/oss/betteroffice-light.svg",
+      "status": 200,
+      "type": "image/svg+xml"
     }
   ],
   "headers": [
