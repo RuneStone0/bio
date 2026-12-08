@@ -64,6 +64,14 @@ Prints on a Bambu X1 Carbon and models his own parts, published at
 https://makerworld.com/en/@runestone/upload.
 Works in Python, Go, TypeScript, JavaScript/Node, C#, SQL and NoSQL. Comfortable on Windows, macOS and Linux; his own desktop runs Omarchy, an Arch-based setup with Hyprland.
 
+## Reading
+
+Books he recommends, each with the idea he actually took from it.
+
+- No Rules Rules, Reed Hastings and Erin Meyer (2020, subtitled Netflix and the Culture of Reinvention):
+  talent density first, then removed controls, then the freedom to use it well. "Hire people you would
+  fight to keep, then get out of their way." https://me.rtk-cv.dk/#reading
+
 ## Contact
 
 - Email: rtk@rtk-cv.dk

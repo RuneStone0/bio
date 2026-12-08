@@ -17,7 +17,7 @@
 
 ## Pages
 
-- [Home](https://me.rtk-cv.dk/): work history, selected projects, about, contact.
+- [Home](https://me.rtk-cv.dk/): work history, selected projects, open source, about, reading, contact.
 
 ## Contact
 
