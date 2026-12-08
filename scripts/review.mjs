@@ -32,7 +32,7 @@ const contrast = await page.evaluate(() => {
     const d = document.createElement('div'); d.style.color = 'var(--bg)'; document.body.appendChild(d);
     const c = getComputedStyle(d).color; d.remove(); return c;
   })());
-  const sel = ['.eyebrow', '.label', '.stats dt', '.stats dd', '.card-tag', '.card-link', '.stack', '.foot-inner', '.socials a', '.lede-sub', '.entry-role', '.fact-label', '.points li', 'h1', 'h2'];
+  const sel = ['.eyebrow', '.label', '.stats dt', '.stats dd', '.card-tag', '.card-link', '.stack', '.foot-inner', '.socials a', '.lede-sub', '.entry-role', '.fact-label', '.points li', '.book-sub', '.book-by', '.book-body p', '.book-take', '.book-take-label', 'h1', 'h2'];
   return sel.map((s) => {
     const el = document.querySelector(s);
     if (!el) return { sel: s, missing: true };
