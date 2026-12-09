@@ -800,6 +800,17 @@ h2 {
 
 .book:first-of-type { border-top: 0; padding-top: 0; }
 
+.book-meta picture { display: block; }
+
+.book-cover {
+  display: block;
+  width: 150px;
+  height: auto;
+  margin: 8px 0 22px;
+  border-radius: 2px;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.28), 0 14px 30px rgba(0, 0, 0, 0.16);
+}
+
 .book h3 {
   font-size: clamp(26px, 3vw, 34px);
   letter-spacing: -0.015em;
@@ -847,6 +858,7 @@ h2 {
 
 @media (max-width: 760px) {
   .book { grid-template-columns: 1fr; gap: 16px; }
+  .book-cover { width: 124px; margin-bottom: 18px; }
 }
 
 /* Contact */
