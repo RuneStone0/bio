@@ -578,14 +578,22 @@ h2 {
 
 /* Open source */
 
+/* All rows share one column grid, so every description starts at the same x.
+   max-content resolves against every repo name at once (the widest sets the
+   column) and subgrid keeps each row on those tracks. The plain track list
+   before the subgrid line is the fallback for engines without subgrid. */
 .oss {
+  display: grid;
+  grid-template-columns: 44px max-content minmax(0, 1fr) auto;
+  column-gap: clamp(14px, 2.6vw, 32px);
   border-top: 1px solid var(--line);
 }
 
 .oss-row {
+  grid-column: 1 / -1;
   display: grid;
-  grid-template-columns: 44px max-content minmax(0, 1fr) auto;
-  gap: clamp(14px, 2.6vw, 32px);
+  grid-template-columns: 44px 150px minmax(0, 1fr) auto;
+  grid-template-columns: subgrid;
   align-items: baseline;
   padding: clamp(18px, 2.6vw, 26px) 0;
   border-bottom: 1px solid var(--line);
@@ -644,7 +652,8 @@ h2 {
 .oss-link:hover { color: var(--accent); }
 
 @media (max-width: 760px) {
-  .oss-row { grid-template-columns: 44px minmax(0, 1fr); gap: 10px 16px; }
+  .oss { grid-template-columns: 44px minmax(0, 1fr); column-gap: 16px; }
+  .oss-row { row-gap: 10px; }
   .oss-logo { grid-row: 1; }
   .oss-name { grid-column: 2; align-self: center; }
   .oss-desc { grid-column: 1 / -1; margin-top: 4px; }
