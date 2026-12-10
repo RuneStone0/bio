@@ -55,13 +55,17 @@ def commit_date() -> str:
     Reading the epoch timestamp and converting it here keeps the stamped
     sitemap identical on a machine in Mountain time and on a CI runner in UTC.
     """
+    # The date the page itself last changed, not the date of the newest commit:
+    # otherwise every push on a new day restamps the sitemap and CI fails.
     try:
-        ts = subprocess.check_output(
-            ["git", "-C", str(ROOT), "log", "-1", "--format=%ct"],
+        out = subprocess.check_output(
+            ["git", "-C", str(ROOT), "log", "-1", "--format=%cs", "--", "public/index.html"],
             text=True,
             stderr=subprocess.DEVNULL,
         ).strip()
-        return dt.datetime.fromtimestamp(int(ts), dt.timezone.utc).date().isoformat()
+        if out:
+            return out
+        raise ValueError("no commit date for public/index.html")
     except Exception:
         return dt.datetime.now(dt.timezone.utc).date().isoformat()
 
