@@ -57,7 +57,7 @@ conversion, and key management. Written by Rune as sole developer.
 - python-bitshares: Contributor to the Python library for the BitShares decentralized exchange, including a fix for an endless loop when casting amounts. 5 merged. https://github.com/bitshares/python-bitshares/pulls?q=is%3Apr+author%3ARuneStone0
 - verdaccio: The lightweight private npm registry. A merged fix that returned 401 instead of 200 for invalid credentials on the user endpoint, with integration tests. 1 merged. https://github.com/verdaccio/verdaccio/pulls?q=is%3Apr+author%3ARuneStone0
 - Totals: 22 merged pull requests across 7 projects other than his own, 17 open. Counts refreshed weekly from GitHub.
-- GitHub contribution calendar drawn on the page as a heatmap: 1,369 contributions in the last year.
+- GitHub contribution calendar drawn on the page as a heatmap: 1,370 contributions in the last year.
 - 21 Lessons (21 Lektioner): Gigi's bitcoin book, translated into Danish. The book is open source and the translation is public: https://github.com/Shop21DK/21-Lektioner . Printed edition: https://shop21.dk/21-lektioner/
 <!-- oss:auto:end -->
 
