@@ -7,6 +7,11 @@ public/llms-full.txt between the oss:auto markers. Copy (descriptions, order,
 logos) lives in ROWS below; only the counts, links and the totals line are
 generated.
 
+It also draws the GitHub contribution calendar as an inline SVG heatmap between
+the contrib:auto markers in public/index.html: no GitHub image is embedded,
+every cell is a <rect> filled with a CSS variable so it follows the site's dark
+and light themes.
+
 Usage:
   python3 scripts/oss_sync.py            # fetch, rewrite, report
   python3 scripts/oss_sync.py --check    # exit 3 if the committed block is stale
@@ -15,6 +20,7 @@ Needs gh on PATH and GH_TOKEN in the environment.
 """
 from __future__ import annotations
 
+import datetime
 import json
 import os
 import re
@@ -76,6 +82,8 @@ LLMS_STATIC_TAIL = (
 
 START = "<!-- oss:auto:start -->"
 END = "<!-- oss:auto:end -->"
+C_START = "<!-- contrib:auto:start -->"
+C_END = "<!-- contrib:auto:end -->"
 
 
 def gh_search(extra: list[str]) -> list[dict]:
@@ -140,7 +148,88 @@ def render_html(m: Counter, o: Counter) -> str:
     return f"{START}\n    {body}\n    {END}"
 
 
-def render_llms(m: Counter, o: Counter) -> str:
+CAL_QUERY = (
+    'query { user(login: "%s") { contributionsCollection { contributionCalendar '
+    "{ totalContributions weeks { contributionDays { date contributionCount contributionLevel } } } } } }"
+) % OWNER
+
+LEVELS = {"NONE": 0, "FIRST_QUARTILE": 1, "SECOND_QUARTILE": 2, "THIRD_QUARTILE": 3, "FOURTH_QUARTILE": 4}
+MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"]
+CELL, GAP, LEFT, TOP = 10, 3, 30, 22
+PITCH = CELL + GAP
+
+
+def fetch_calendar() -> dict:
+    out = subprocess.run(
+        ["gh", "api", "graphql", "-f", "query=" + CAL_QUERY],
+        capture_output=True, text=True, timeout=180,
+    )
+    if out.returncode != 0:
+        raise SystemExit(f"gh graphql failed: {out.stderr.strip()[:400]}")
+    try:
+        return json.loads(out.stdout)["data"]["user"]["contributionsCollection"]["contributionCalendar"]
+    except (KeyError, json.JSONDecodeError) as exc:
+        raise SystemExit(f"unexpected contribution calendar payload: {exc}")
+
+
+def _date(s: str) -> datetime.date:
+    return datetime.date.fromisoformat(s)
+
+
+def render_contrib(cal: dict) -> str:
+    weeks = cal["weeks"]
+    total = cal["totalContributions"]
+    first = _date(weeks[0]["contributionDays"][0]["date"])
+    last = _date(weeks[-1]["contributionDays"][-1]["date"])
+    width = LEFT + len(weeks) * PITCH - GAP
+    height = TOP + 7 * PITCH - GAP
+
+    cells, labels = [], []
+    seen_months: set[tuple[int, int]] = set()
+    for col, week in enumerate(weeks):
+        days = week["contributionDays"]
+        for day in days:
+            d = _date(day["date"])
+            if d.day == 1 or (col == 0):
+                key = (d.year, d.month)
+                if key not in seen_months:
+                    seen_months.add(key)
+                    labels.append(
+                        f'<text x="{LEFT + col * PITCH}" y="10">{MONTHS[d.month - 1]}</text>'
+                    )
+            row = (d.weekday() + 1) % 7
+            lvl = LEVELS.get(day["contributionLevel"], 0)
+            cells.append(
+                f'<use href="#c" x="{LEFT + col * PITCH}" y="{TOP + row * PITCH}" class="c{lvl}"/>'
+            )
+    for row, name in ((1, "Mon"), (3, "Wed"), (5, "Fri")):
+        labels.append(f'<text x="0" y="{TOP + row * PITCH + CELL - 1}">{name}</text>')
+
+    svg = (
+        f'<svg class="contrib-svg" viewBox="0 0 {width} {height}" width="{width}" height="{height}" '
+        f'role="img" aria-label="GitHub contribution calendar: {total} contributions between '
+        f'{first.day} {MONTHS[first.month - 1]} {first.year} and {last.day} {MONTHS[last.month - 1]} {last.year}">'
+        '<defs><rect id="c" width="10" height="10" rx="2"/></defs>'
+        '<g class="contrib-labels">' + "".join(labels) + "</g>"
+        + "".join(cells) + "</svg>"
+    )
+    legend = (
+        '<div class="contrib-legend" aria-hidden="true"><span>Less</span>'
+        '<i class="c0"></i><i class="c1"></i><i class="c2"></i><i class="c3"></i><i class="c4"></i>'
+        "<span>More</span></div>"
+    )
+    note = f"{total:,} contributions in the last year, read from GitHub every week."
+    return (
+        f"{C_START}\n"
+        f'    <div class="contrib">\n'
+        f'      <div class="contrib-scroll">{svg}</div>\n'
+        f'      <div class="contrib-foot"><p class="contrib-note">{note}</p>{legend}</div>\n'
+        f"    </div>\n"
+        f"    {C_END}"
+    )
+
+
+def render_llms(m: Counter, o: Counter, cal: dict) -> str:
     lines = []
     for r in ROWS:
         repo = r["repo"]
@@ -151,15 +240,19 @@ def render_llms(m: Counter, o: Counter) -> str:
         f"- Totals: {total_m} merged pull requests across {len(m)} projects other than his own, "
         f"{total_o} open. Counts refreshed weekly from GitHub."
     )
+    lines.append(
+        f"- GitHub contribution calendar drawn on the page as a heatmap: "
+        f"{cal['totalContributions']:,} contributions in the last year."
+    )
     lines.append(LLMS_STATIC_TAIL)
     return START + "\n" + "\n".join(lines) + "\n" + END
 
 
-def splice(path: Path, block: str) -> bool:
+def splice(path: Path, block: str, start: str = START, end: str = END) -> bool:
     text = path.read_text()
-    if START not in text or END not in text:
-        raise SystemExit(f"{path.name}: oss:auto markers missing")
-    new = re.sub(re.escape(START) + r".*?" + re.escape(END), lambda _: block, text, flags=re.S)
+    if start not in text or end not in text:
+        raise SystemExit(f"{path.name}: {start} markers missing")
+    new = re.sub(re.escape(start) + r".*?" + re.escape(end), lambda _: block, text, flags=re.S)
     if new == text:
         return False
     path.write_text(new)
@@ -169,11 +262,13 @@ def splice(path: Path, block: str) -> bool:
 def main() -> int:
     check = "--check" in sys.argv
     m, o = fetch()
+    cal = fetch_calendar()
     html_path = ROOT / "public/index.html"
     llms_path = ROOT / "public/llms-full.txt"
     before_html = html_path.read_text()
-    changed = splice(html_path, render_html(m, o))
-    changed = splice(llms_path, render_llms(m, o)) or changed
+    changed = splice(html_path, render_contrib(cal), C_START, C_END)
+    changed = splice(html_path, render_html(m, o)) or changed
+    changed = splice(llms_path, render_llms(m, o, cal)) or changed
     if check:
         if changed:
             html_path.write_text(before_html)
@@ -183,7 +278,7 @@ def main() -> int:
         return 0
     print(
         f"merged={sum(m.values())} across {len(m)} repos, open={sum(o.values())} "
-        f"across {len(o)} repos, changed={changed}"
+        f"across {len(o)} repos, contributions={cal['totalContributions']}, changed={changed}"
     )
     for r in ROWS:
         print(f"  {r['repo']}: {counts(m[r['repo']], o[r['repo']])}")

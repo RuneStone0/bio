@@ -45,6 +45,12 @@
   --accent: #f7931a;
   --accent-ink: #0b0c0e;
 
+  --gh-0: #171a1f;
+  --gh-1: #0e4429;
+  --gh-2: #006d32;
+  --gh-3: #26a641;
+  --gh-4: #39d353;
+
   --serif: "Instrument Serif", "Iowan Old Style", Palatino, Georgia, serif;
   --sans: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
   --mono: "JetBrains Mono", ui-monospace, "SF Mono", Menlo, Consolas, "Liberation Mono", monospace;
@@ -69,6 +75,12 @@
     --line-strong: rgba(23, 25, 28, 0.28);
     --accent: #9a4108;
     --accent-ink: #fffaf2;
+
+    --gh-0: #e4e2da;
+    --gh-1: #9be9a8;
+    --gh-2: #40c463;
+    --gh-3: #30a14e;
+    --gh-4: #216e39;
   }
 }
 
@@ -667,6 +679,58 @@ h2 {
   .oss-name { grid-column: 2; align-self: center; }
   .oss-desc { grid-column: 1 / -1; margin-top: 4px; }
   .oss-link { grid-column: 1 / -1; justify-self: start; }
+}
+
+/* Contribution heatmap, generated inline in #oss by scripts/oss_sync.py */
+
+.contrib { margin-top: clamp(22px, 3vw, 32px); }
+.contrib-scroll { overflow-x: auto; }
+.contrib-svg { display: block; width: 100%; height: auto; }
+.contrib-svg .c0 { fill: var(--gh-0); }
+.contrib-svg .c1 { fill: var(--gh-1); }
+.contrib-svg .c2 { fill: var(--gh-2); }
+.contrib-svg .c3 { fill: var(--gh-3); }
+.contrib-svg .c4 { fill: var(--gh-4); }
+.contrib-labels text {
+  font-family: var(--mono);
+  font-size: 9px;
+  fill: var(--muted);
+}
+.contrib-foot {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px 20px;
+  margin-top: 14px;
+}
+.contrib-note {
+  margin: 0;
+  font-family: var(--mono);
+  font-size: 11.5px;
+  letter-spacing: 0.04em;
+  color: var(--muted);
+}
+.contrib-legend {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  font-family: var(--mono);
+  font-size: 10px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+.contrib-legend i { display: block; width: 10px; height: 10px; border-radius: 2px; }
+.contrib-legend i.c0 { background: var(--gh-0); }
+.contrib-legend i.c1 { background: var(--gh-1); }
+.contrib-legend i.c2 { background: var(--gh-2); }
+.contrib-legend i.c3 { background: var(--gh-3); }
+.contrib-legend i.c4 { background: var(--gh-4); }
+
+@media (max-width: 760px) {
+  .contrib-svg { width: 100%; }
+  .contrib-labels { display: none; }
 }
 
 /* Languages band */
