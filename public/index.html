@@ -25,7 +25,7 @@
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="manifest" href="site.webmanifest">
-<link rel="stylesheet" href="styles.css?v=4e1779b0">
+<link rel="stylesheet" href="styles.css?v=c21896ec">
 <link rel="preload" href="fonts/instrument-serif-normal-400.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/inter-normal-400_600.woff2" as="font" type="font/woff2" crossorigin>
 <script type="application/ld+json">
@@ -218,26 +218,35 @@
       <p class="label">03 · Open source</p>
       <h2 id="oss-title">Open source software contributor</h2>
     </div>
+    <!-- oss:auto:start -->
     <div class="oss">
+      <article class="oss-row">
+        <span class="oss-logo"><img class="only-dark" src="/img/oss/betteroffice-dark.svg" alt="" width="44" height="44" loading="lazy" decoding="async"><img class="only-light" src="/img/oss/betteroffice-light.svg" alt="" width="44" height="44" loading="lazy" decoding="async"></span>
+        <h3 class="oss-name">betteroffice</h3>
+        <p class="oss-desc">Native OOXML engines in Rust for DOCX, XLSX and PPTX, compiled to WASM. Merged fixes across the layout engine, XLSX calculation and PPTX renderer, a Danish locale, and opt-in autosave in the editors.</p>
+        <a class="oss-link" href="https://github.com/openooxml/betteroffice/pulls?q=is%3Apr+author%3ARuneStone0">12 merged · 9 open<svg class="go" width="11" height="11" viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path d="M2.5 9.5 9.5 2.5M4 2.5h5.5V8" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="square"/></svg></a>
+      </article>
+      <article class="oss-row">
+        <span class="oss-logo"><img src="/img/oss/omarchy.png" alt="" width="44" height="44" loading="lazy" decoding="async"></span>
+        <h3 class="oss-name">omarchy</h3>
+        <p class="oss-desc">The Arch-based desktop setup my own machine runs. Pull requests open for a face-authentication path on the lock screen, checking the password when typing pauses, and a Setup entry for sleep and lock.</p>
+        <a class="oss-link" href="https://github.com/omacom/omarchy/pulls?q=is%3Apr+author%3ARuneStone0">4 open<svg class="go" width="11" height="11" viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path d="M2.5 9.5 9.5 2.5M4 2.5h5.5V8" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="square"/></svg></a>
+      </article>
       <article class="oss-row">
         <span class="oss-logo"><img src="/img/oss/python-bitshares.svg" alt="" width="44" height="44" loading="lazy" decoding="async"></span>
         <h3 class="oss-name">python-bitshares</h3>
-        <p class="oss-desc">Contributor to the Python library for the BitShares decentralized exchange. Five merged pull requests, including a fix for an endless loop when casting amounts.</p>
-        <a class="oss-link" href="https://github.com/bitshares/python-bitshares/pull/279">Merged PR<svg class="go" width="11" height="11" viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path d="M2.5 9.5 9.5 2.5M4 2.5h5.5V8" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="square"/></svg></a>
+        <p class="oss-desc">Contributor to the Python library for the BitShares decentralized exchange, including a fix for an endless loop when casting amounts.</p>
+        <a class="oss-link" href="https://github.com/bitshares/python-bitshares/pulls?q=is%3Apr+author%3ARuneStone0">5 merged<svg class="go" width="11" height="11" viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path d="M2.5 9.5 9.5 2.5M4 2.5h5.5V8" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="square"/></svg></a>
       </article>
       <article class="oss-row">
         <span class="oss-logo"><img src="/img/oss/verdaccio.svg" alt="" width="44" height="44" loading="lazy" decoding="async"></span>
         <h3 class="oss-name">verdaccio</h3>
         <p class="oss-desc">The lightweight private npm registry. A merged fix that returned 401 instead of 200 for invalid credentials on the user endpoint, with integration tests.</p>
-        <a class="oss-link" href="https://github.com/verdaccio/verdaccio/pull/5844">Merged PR<svg class="go" width="11" height="11" viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path d="M2.5 9.5 9.5 2.5M4 2.5h5.5V8" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="square"/></svg></a>
-      </article>
-      <article class="oss-row">
-        <span class="oss-logo"><img class="only-dark" src="/img/oss/betteroffice-dark.svg" alt="" width="44" height="44" loading="lazy" decoding="async"><img class="only-light" src="/img/oss/betteroffice-light.svg" alt="" width="44" height="44" loading="lazy" decoding="async"></span>
-        <h3 class="oss-name">betteroffice</h3>
-        <p class="oss-desc">Native OOXML engines in Rust for DOCX, XLSX and PPTX, compiled to WASM. A merged fix in the PPTX renderer: a font face that carries no bytes is now refused by name instead of failing inside wasm-bindgen.</p>
-        <a class="oss-link" href="https://github.com/openooxml/betteroffice/pull/3029">Merged PR<svg class="go" width="11" height="11" viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path d="M2.5 9.5 9.5 2.5M4 2.5h5.5V8" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="square"/></svg></a>
+        <a class="oss-link" href="https://github.com/verdaccio/verdaccio/pulls?q=is%3Apr+author%3ARuneStone0">1 merged<svg class="go" width="11" height="11" viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path d="M2.5 9.5 9.5 2.5M4 2.5h5.5V8" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="square"/></svg></a>
       </article>
     </div>
+    <p class="oss-total">22 merged pull requests across 7 other projects, plus 17 open. Counts read from GitHub every week.</p>
+    <!-- oss:auto:end -->
   </section>
 
   <section id="about" class="section wrap about" aria-labelledby="about-title">

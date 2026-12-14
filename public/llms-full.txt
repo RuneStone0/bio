@@ -51,10 +51,14 @@ conversion, and key management. Written by Rune as sole developer.
 
 ## Open source
 
-- python-bitshares: contributor to the Python library for the BitShares decentralized exchange. Five merged pull requests, including a fix for an endless loop when casting amounts. https://github.com/bitshares/python-bitshares/pull/279
-- verdaccio: the lightweight private npm registry. Merged fix returning 401 instead of 200 for invalid credentials on the user endpoint, with integration tests. https://github.com/verdaccio/verdaccio/pull/5844
-- betteroffice: native OOXML engines in Rust for DOCX, XLSX and PPTX, compiled to WASM. Contributing to the openooxml/betteroffice project; merged fix in the PPTX renderer so a font face carrying no bytes is refused by name rather than failing inside wasm-bindgen. https://github.com/openooxml/betteroffice/pull/3029
+<!-- oss:auto:start -->
+- betteroffice: Native OOXML engines in Rust for DOCX, XLSX and PPTX, compiled to WASM. Merged fixes across the layout engine, XLSX calculation and PPTX renderer, a Danish locale, and opt-in autosave in the editors. 12 merged · 9 open. https://github.com/openooxml/betteroffice/pulls?q=is%3Apr+author%3ARuneStone0
+- omarchy: The Arch-based desktop setup my own machine runs. Pull requests open for a face-authentication path on the lock screen, checking the password when typing pauses, and a Setup entry for sleep and lock. 4 open. https://github.com/omacom/omarchy/pulls?q=is%3Apr+author%3ARuneStone0
+- python-bitshares: Contributor to the Python library for the BitShares decentralized exchange, including a fix for an endless loop when casting amounts. 5 merged. https://github.com/bitshares/python-bitshares/pulls?q=is%3Apr+author%3ARuneStone0
+- verdaccio: The lightweight private npm registry. A merged fix that returned 401 instead of 200 for invalid credentials on the user endpoint, with integration tests. 1 merged. https://github.com/verdaccio/verdaccio/pulls?q=is%3Apr+author%3ARuneStone0
+- Totals: 22 merged pull requests across 7 projects other than his own, 17 open. Counts refreshed weekly from GitHub.
 - 21 Lessons (21 Lektioner): Gigi's bitcoin book, translated into Danish. The book is open source and the translation is public: https://github.com/Shop21DK/21-Lektioner . Printed edition: https://shop21.dk/21-lektioner/
+<!-- oss:auto:end -->
 
 ## About
 
