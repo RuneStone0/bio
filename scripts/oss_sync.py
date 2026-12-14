@@ -39,8 +39,8 @@ ARROW = (
     'stroke="currentColor" stroke-width="1.4" stroke-linecap="square"/></svg>'
 )
 
-# Page order is deliberate: biggest contribution first, then the project whose
-# pull requests are still open, then the older fixes.
+# Page order is deliberate: biggest contribution first, then the two projects he
+# still has pull requests open on, then the older fixes.
 ROWS = [
     {
         "repo": "openooxml/betteroffice",
@@ -57,6 +57,14 @@ ROWS = [
                 "face-authentication path on the lock screen, checking the password when typing "
                 "pauses, and a Setup entry for sleep and lock.",
         "logos": [("omarchy.png", "")],
+    },
+    {
+        "repo": "boringtools/git-alerts-api",
+        "name": "git-alerts-api",
+        "desc": "A platform for hunting exposed secrets across GitHub repositories: a Django REST API, a "
+                "React UI and an MCP server, on top of the original git-alerts CLI. Added dark mode to "
+                "the UI, with a system-preference default and a header toggle.",
+        "logos": [("git-alerts-api.svg", "")],
     },
     {
         "repo": "bitshares/python-bitshares",
