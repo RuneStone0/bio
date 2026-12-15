@@ -683,7 +683,33 @@ h2 {
 
 /* Contribution heatmap, generated inline in #oss by scripts/oss_sync.py */
 
-.contrib { margin-top: clamp(22px, 3vw, 32px); }
+.contrib { position: relative; margin-top: clamp(22px, 3vw, 32px); }
+
+.contrib-svg use.hot,
+.contrib-svg use:hover {
+  stroke: var(--text);
+  stroke-width: 1.4;
+  filter: brightness(1.45);
+}
+
+.contrib-tip {
+  position: absolute;
+  z-index: 5;
+  transform: translate(-50%, -100%);
+  pointer-events: none;
+  white-space: nowrap;
+  padding: 5px 9px;
+  border: 1px solid var(--line);
+  border-radius: 3px;
+  background: var(--surface);
+  color: var(--text);
+  font-family: var(--mono);
+  font-size: 11px;
+  letter-spacing: 0.02em;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.35);
+}
+
+.contrib-tip[hidden] { display: none; }
 .contrib-scroll { overflow-x: auto; }
 .contrib-svg { display: block; width: 100%; height: auto; }
 .contrib-svg .c0 { fill: var(--gh-0); }

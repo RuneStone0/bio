@@ -200,7 +200,7 @@ def render_contrib(cal: dict) -> str:
     width = LEFT + len(weeks) * PITCH - GAP
     height = TOP + 7 * PITCH - GAP
 
-    cells, labels = [], []
+    cells, labels, counts = [], [], []
     seen_months: set[tuple[int, int]] = set()
     for col, week in enumerate(weeks):
         days = week["contributionDays"]
@@ -214,6 +214,7 @@ def render_contrib(cal: dict) -> str:
                         f'<text x="{LEFT + col * PITCH}" y="10">{MONTHS[d.month - 1]}</text>'
                     )
             row = (d.weekday() + 1) % 7
+            counts.append(day["contributionCount"])
             lvl = LEVELS.get(day["contributionLevel"], 0)
             cells.append(
                 f'<use href="#c" x="{LEFT + col * PITCH}" y="{TOP + row * PITCH}" class="c{lvl}"/>'
@@ -224,7 +225,8 @@ def render_contrib(cal: dict) -> str:
     svg = (
         f'<svg class="contrib-svg" viewBox="0 0 {width} {height}" width="{width}" height="{height}" '
         f'role="img" aria-label="GitHub contribution calendar: {total} contributions between '
-        f'{first.day} {MONTHS[first.month - 1]} {first.year} and {last.day} {MONTHS[last.month - 1]} {last.year}">'
+        f'{first.day} {MONTHS[first.month - 1]} {first.year} and {last.day} {MONTHS[last.month - 1]} {last.year}" '
+        f'data-first="{first.isoformat()}" data-counts="{",".join(str(c) for c in counts)}">'
         '<defs><rect id="c" width="10" height="10" rx="2"/></defs>'
         '<g class="contrib-labels">' + "".join(labels) + "</g>"
         + "".join(cells) + "</svg>"

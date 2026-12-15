@@ -85,6 +85,14 @@ versions = {
     for name, path in CSS_FILES.items()
     if path.exists()
 }
+JS_FILES = {
+    "contrib.js": PUBLIC / "js" / "contrib.js",
+}
+js_versions = {
+    name: hashlib.sha256(path.read_bytes()).hexdigest()[:8]
+    for name, path in JS_FILES.items()
+    if path.exists()
+}
 for page in (PUBLIC / "index.html", PUBLIC / "politiupdate" / "index.html"):
     if not page.exists():
         continue
@@ -92,6 +100,12 @@ for page in (PUBLIC / "index.html", PUBLIC / "politiupdate" / "index.html"):
     for name, v in versions.items():
         source = re.sub(
             rf'(href="[^"]*{re.escape(name)})(\?v=[0-9a-f]+)?"',
+            rf'\1?v={v}"',
+            source,
+        )
+    for name, v in js_versions.items():
+        source = re.sub(
+            rf'(src="[^"]*{re.escape(name)})(\?v=[0-9a-f]+)?"',
             rf'\1?v={v}"',
             source,
         )
