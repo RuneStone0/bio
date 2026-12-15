@@ -27,12 +27,12 @@ jobs:
       - uses: actions/checkout@v7
       # Regenerate the GitHub-derived parts of #oss at deploy time: PR counts per
       # project and the contribution heatmap. Committed copies stay the fallback.
-      # Needs a token that can read the profile's contributions; a PAT in
-      # SITE_SYNC_TOKEN, else the job token (which may be refused).
+      # The job token is enough: it can read public PRs and the contribution
+      # calendar (verified in the run for f4ef464), so no PAT secret is needed.
       - name: Refresh GitHub data in #oss
         continue-on-error: true
         env:
-          GH_TOKEN: ${{ secrets.SITE_SYNC_TOKEN || github.token }}
+          GH_TOKEN: ${{ github.token }}
         run: |
           python3 scripts/oss_sync.py
           python3 scripts/build.py
