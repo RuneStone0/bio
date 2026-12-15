@@ -55,10 +55,11 @@ conversion, and key management. Written by Rune as sole developer.
 - betteroffice: Native OOXML engines in Rust for DOCX, XLSX and PPTX, compiled to WASM. Merged fixes across the layout engine, XLSX calculation and PPTX renderer, a Danish locale, and opt-in autosave in the editors. 12 merged · 9 open. https://github.com/openooxml/betteroffice/pulls?q=is%3Apr+author%3ARuneStone0
 - omarchy: The Arch-based desktop setup my own machine runs. Pull requests open for a face-authentication path on the lock screen, checking the password when typing pauses, and a Setup entry for sleep and lock. 4 open. https://github.com/omacom/omarchy/pulls?q=is%3Apr+author%3ARuneStone0
 - git-alerts-api: A platform for hunting exposed secrets across GitHub repositories: a Django REST API, a React UI and an MCP server, on top of the original git-alerts CLI. Added dark mode to the UI, with a system-preference default and a header toggle. 1 merged · 1 open. https://github.com/boringtools/git-alerts-api/pulls?q=is%3Apr+author%3ARuneStone0
+- omacharts: Fast charting software for Omarchy, in Rust. Added the Copenhagen market: the XCSE exchange, the .CO venue suffix so NOVO-B.CO splits off the right ticker, and the OMX Copenhagen 25 seed, every symbol checked against Yahoo's quote feed. 1 merged. https://github.com/jorgemanrubia/omacharts/pulls?q=is%3Apr+author%3ARuneStone0
 - python-bitshares: Contributor to the Python library for the BitShares decentralized exchange, including a fix for an endless loop when casting amounts. 5 merged. https://github.com/bitshares/python-bitshares/pulls?q=is%3Apr+author%3ARuneStone0
 - verdaccio: The lightweight private npm registry. A merged fix that returned 401 instead of 200 for invalid credentials on the user endpoint, with integration tests. 1 merged. https://github.com/verdaccio/verdaccio/pulls?q=is%3Apr+author%3ARuneStone0
 - Totals: 22 merged pull requests across 7 projects other than his own, 17 open. Counts refreshed weekly from GitHub.
-- GitHub contribution calendar drawn on the page as a heatmap: 1,371 contributions in the last year.
+- GitHub contribution calendar drawn on the page as a heatmap: 1,372 contributions in the last year.
 - 21 Lessons (21 Lektioner): Gigi's bitcoin book, translated into Danish. The book is open source and the translation is public: https://github.com/Shop21DK/21-Lektioner . Printed edition: https://shop21.dk/21-lektioner/
 <!-- oss:auto:end -->
 
