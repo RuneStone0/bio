@@ -3,6 +3,9 @@ name: Pages
 on:
   push:
     branches: [main]
+  # GitHub cron is UTC only: 14:00 UTC is 07:00 in Utah in winter (08:00 in summer).
+  schedule:
+    - cron: "0 14 * * 1"
   workflow_dispatch:
 
 permissions:
@@ -22,6 +25,17 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
+      # Regenerate the GitHub-derived parts of #oss at deploy time: PR counts per
+      # project and the contribution heatmap. Committed copies stay the fallback.
+      # Needs a token that can read the profile's contributions; a PAT in
+      # SITE_SYNC_TOKEN, else the job token (which may be refused).
+      - name: Refresh GitHub data in #oss
+        continue-on-error: true
+        env:
+          GH_TOKEN: ${{ secrets.SITE_SYNC_TOKEN || github.token }}
+        run: |
+          python3 scripts/oss_sync.py
+          python3 scripts/build.py
       # public/ is a committed artefact; CI already fails if its stamps drift.
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
